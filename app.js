@@ -15,7 +15,7 @@ const basePath = './';
 const productCatalog = [
     {
         id: 1,
-        imageUrl: basePath + 'Women\'s-clothing-img/women-clothing-1.jpg',
+        imageUrl: basePath + 'women-clothing-1.jpg',
         title: 'Elegant Floral Kurti',
         description: 'Premium cotton kurti with intricate floral embroidery',
         sizes: ['S', 'M', 'L', 'XL'],
@@ -24,7 +24,7 @@ const productCatalog = [
     },
     {
         id: 2,
-        imageUrl: basePath + 'Women\'s-clothing-img/women-clothing-2.jpg',
+        imageUrl: basePath + 'women-clothing-2.jpg',
         title: 'Blush Co-ord Set',
         description: 'Trendy matching set perfect for casual outings',
         sizes: ['S', 'M', 'L'],
@@ -33,7 +33,7 @@ const productCatalog = [
     },
     {
         id: 3,
-        imageUrl: basePath + 'Women\'s-clothing-img/women-clothing-3.jpg',
+        imageUrl: basePath + 'women-clothing-3.jpg',
         title: 'Party Wear Gown',
         description: 'Stunning evening gown with elegant draping',
         sizes: ['M', 'L', 'XL'],
@@ -42,7 +42,7 @@ const productCatalog = [
     },
     {
         id: 4,
-        imageUrl: basePath + 'Women\'s-clothing-img/women-clothing-4.jpg',
+        imageUrl: basePath + 'women-clothing-4.jpg',
         title: 'Premium Hijab',
         description: 'Soft, breathable fabric with elegant fall',
         sizes: ['One Size'],
@@ -51,7 +51,7 @@ const productCatalog = [
     },
     {
         id: 5,
-        imageUrl: basePath + 'Women\'s-clothing-img/women-clothing-5.jpg',
+        imageUrl: basePath + 'women-clothing-5.jpg',
         title: 'Anarkali Kurti Set',
         description: 'Traditional Anarkali with matching dupatta',
         sizes: ['S', 'M', 'L', 'XL', 'XXL'],
@@ -60,7 +60,7 @@ const productCatalog = [
     },
     {
         id: 6,
-        imageUrl: basePath + 'Women\'s-clothing-img/women-clothing-6.jpg',
+        imageUrl: basePath + 'women-clothing-6.jpg',
         title: 'Western Crop Top',
         description: 'Stylish crop top for modern looks',
         sizes: ['S', 'M', 'L'],
@@ -69,7 +69,7 @@ const productCatalog = [
     },
     {
         id: 7,
-        imageUrl: basePath + 'Women\'s-clothing-img/women-clothing-7.jpg',
+        imageUrl: basePath + 'women-clothing-7.jpg',
         title: 'Sharara Suit',
         description: 'Elegant sharara with intricate work',
         sizes: ['M', 'L', 'XL'],
@@ -78,7 +78,7 @@ const productCatalog = [
     },
     {
         id: 8,
-        imageUrl: basePath + 'Women\'s-clothing-img/women-clothing-8.jpg',
+        imageUrl: basePath + 'women-clothing-8.jpg',
         title: 'Printed Co-ord Set',
         description: 'Comfortable matching set with geometric print',
         sizes: ['S', 'M', 'L'],
@@ -87,7 +87,7 @@ const productCatalog = [
     },
     {
         id: 9,
-        imageUrl: basePath + 'Women\'s-clothing-img/women-clothing-9.jpg',
+        imageUrl: basePath + 'women-clothing-9.jpg',
         title: 'Kids Frocks',
         description: 'Adorable party wear frock for little ones',
         sizes: ['2-3Y', '4-5Y', '6-7Y', '8-9Y'],
@@ -96,7 +96,7 @@ const productCatalog = [
     },
     {
         id: 10,
-        imageUrl: basePath + 'Women\'s-clothing-img/women-clothing-10.jpg',
+        imageUrl: basePath + 'women-clothing-10.jpg',
         title: 'Silk Kurti',
         description: 'Luxurious silk blend kurti for special occasions',
         sizes: ['S', 'M', 'L', 'XL'],
@@ -105,7 +105,7 @@ const productCatalog = [
     },
     {
         id: 11,
-        imageUrl: basePath + 'Women\'s-clothing-img/women-clothing-11.jpg',
+        imageUrl: basePath + 'women-clothing-11.jpg',
         title: 'Party Dress',
         description: 'Glamorous dress perfect for night parties',
         sizes: ['S', 'M', 'L'],
@@ -114,7 +114,7 @@ const productCatalog = [
     },
     {
         id: 12,
-        imageUrl: basePath + 'Women\'s-clothing-img/women-clothing-12.jpg',
+        imageUrl: basePath + 'women-clothing-12.jpg',
         title: 'Casual Western Set',
         description: 'Comfortable everyday western wear',
         sizes: ['M', 'L', 'XL'],
@@ -123,7 +123,7 @@ const productCatalog = [
     },
     {
         id: 13,
-        imageUrl: basePath + 'Women\'s-clothing-img/women-clothing-13.jpg',
+        imageUrl: basePath + 'women-clothing-13.jpg',
         title: 'Designer Hijab',
         description: 'Premium designer hijab with embellishments',
         sizes: ['One Size'],
@@ -150,6 +150,7 @@ const closeCartBtn = document.getElementById('closeCartBtn');
 const cartItems = document.getElementById('cartItems');
 const cartCount = document.getElementById('cartCount');
 const cartTotal = document.getElementById('cartTotal');
+const checkoutBtn = document.getElementById('checkoutBtn');
 const toast = document.getElementById('toast');
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
 const mobileMenu = document.getElementById('mobileMenu');
@@ -173,10 +174,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function renderProducts(products) {
     if (!productContainer) return;
-    
+
     productContainer.innerHTML = products.map(product => `
         <div class="product-card" data-category="${product.category}">
-            <img src="${product.imageUrl}" alt="${product.title}" onerror="this.src='assets/placeholder.jpg'">
+            <img src="${product.imageUrl}" alt="${product.title}" onerror="this.src='assets/placeholder.svg'">
             <div class="product-info">
                 <h3 class="product-title">${product.title}</h3>
                 <p class="product-description">${product.description}</p>
@@ -322,18 +323,21 @@ function setupEventListeners() {
     cartModal?.addEventListener('click', (e) => {
         if (e.target === cartModal) cartModal.classList.remove('active');
     });
-    
+
+    // Checkout button
+    checkoutBtn?.addEventListener('click', handleCheckout);
+
     // Mobile menu
     mobileMenuBtn?.addEventListener('click', () => {
         mobileMenu.classList.toggle('active');
         mobileMenuBtn.textContent = mobileMenu.classList.contains('active') ? '✕' : '☰';
     });
-    
+
     // Filter buttons
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => filterProducts(btn.dataset.filter));
     });
-    
+
     // Category items
     categoryItems.forEach(item => {
         item.addEventListener('click', () => {
@@ -342,6 +346,40 @@ function setupEventListeners() {
             document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
         });
     });
+}
+
+// ============================================
+// CHECKOUT FUNCTIONALITY (WhatsApp)
+// ============================================
+
+function handleCheckout() {
+    if (cart.length === 0) {
+        showToast('Your cart is empty!');
+        return;
+    }
+
+    // Build order message for WhatsApp
+    let message = '*New Order - Rouhy Wears*%0A%0A';
+    message += '*Items:*%0A';
+    
+    cart.forEach((item, index) => {
+        message += `${index + 1}. ${item.title} - ₹${item.price.toLocaleString()} × ${item.quantity}%0A`;
+    });
+    
+    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    message += `%0A*Total: ₹${total.toLocaleString()}*%0A%0A`;
+    message += 'Please confirm my order. Thank you!';
+
+    // Open WhatsApp with pre-filled message
+    const whatsappNumber = '918056857703'; // Store mobile number
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+    
+    window.open(whatsappUrl, '_blank');
+    
+    // Optional: Clear cart after checkout
+    // cart = [];
+    // updateCartUI();
+    // saveCartToStorage();
 }
 
 // ============================================
